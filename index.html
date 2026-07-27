@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Carta de Cumpleaños Coreana 🌸</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+
+    height:100vh;
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+    rgba(255,240,245,0.85),
+    rgba(255,230,240,0.85)
+    ),
+    url("https://images.unsplash.com/photo-1528360983277-13d401cdc186");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+/* Flores cayendo */
+
+.flor{
+
+    position:absolute;
+    top:-50px;
+    font-size:35px;
+    animation:caer linear infinite;
+
+}
+
+@keyframes caer{
+
+    0%{
+        transform:translateY(-50px) rotate(0deg);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+
+}
+
+
+/* Contenedor principal */
+
+.contenedor{
+    width:95%;
+    max-width:700px;
+    margin:auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+
+/* Carta */
+
+.carta{
+
+    width:100%;
+    background:rgba(255,255,255,0.94);
+
+    border-radius:25px;
+    padding:25px;
+
+    box-shadow:0 0 35px rgba(255,120,160,.45);
+
+    text-align:center;
+
+    transform:scale(0);
+
+   animation:none;
+    border:5px solid #ffd1dc;
+
+}
+
+@keyframes abrirCarta{
+
+    0%{
+        transform:scale(0);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+
+/* Titulo */
+
+h1{
+
+    color:#d94f87;
+
+    font-size:45px;
+
+    margin-bottom:20px;
+
+    animation:brillo 2s infinite alternate;
+
+}
+
+@keyframes brillo{
+
+    from{
+        text-shadow:0 0 5px pink;
+    }
+
+    to{
+        text-shadow:0 0 25px #ff69b4;
+    }
+
+}
+
+
+/* Texto de carta */
+.texto{
+
+    max-height:300px;
+
+    overflow-y:auto;
+
+    padding:20px;
+
+    font-size:18px;
+
+    line-height:1.9;
+
+    color:#555;
+
+    background:#fff7fa;
+
+    border-radius:18px;
+
+    margin-bottom:25px;
+
+}
+
+/* Fotos laterales */
+
+.foto{
+
+    width:160px;
+
+    height:220px;
+
+    object-fit:cover;
+
+    border-radius:18px;
+
+    border:6px solid white;
+
+    box-shadow:0 0 18px #ffb6c1;
+
+    transition:.4s;
+
+}
+
+.galeria{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+}
+@keyframes flotar{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(-20px);
+
+    }
+
+}
+
+
+.izquierda{
+
+    position:absolute;
+    left:0;
+
+}
+
+.derecha{
+
+    position:absolute;
+    right:0;
+
+}
+
+
+/* Botón */
+
+
+button:hover{
+
+    background:#ff8fab;
+
+    transform:scale(1.1);
+
+}
+@media (max-width:768px){
+
+    body{
+
+        overflow:auto;
+        padding:20px 10px;
+
+    }
+
+    .contenedor{
+
+        width:100%;
+
+    }
+
+    .carta{
+
+        padding:20px;
+
+    }
+
+    h1{
+
+        font-size:32px;
+
+    }
+
+    .texto{
+
+        font-size:17px;
+
+        max-height:none;
+
+    }
+
+    .galeria{
+
+        flex-direction:column;
+
+        align-items:center;
+
+    }
+
+    .foto{
+
+        width:85%;
+
+        max-width:280px;
+
+        height:auto;
+
+    }
+
+}
+#abrirCarta{
+
+    position:fixed;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    padding:18px 35px;
+
+    font-size:22px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#ff7aa8;
+
+    color:white;
+
+    cursor:pointer;
+
+    box-shadow:0 0 20px rgba(255,105,180,.5);
+
+    transition:.4s;
+
+    z-index:9999;
+
+}
+
+#abrirCarta:hover{
+
+    transform:translate(-50%,-50%) scale(1.08);
+
+    background:#ff5d95;
+
+}
+
+.contenedor{
+
+    display:none;
+
+}
+</style>
+
+<!-- Música de fondo -->
+
+<audio id="musica" loop preload="auto">
+    <source src="musica2/musiquita.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- Flores decorativas -->
+
+<div class="flor" style="left:5%; animation-duration:8s;">🌸</div>
+<div class="flor" style="left:15%; animation-duration:12s;">🌸</div>
+<div class="flor" style="left:25%; animation-duration:10s;">🌸</div>
+<div class="flor" style="left:40%; animation-duration:14s;">🌸</div>
+<div class="flor" style="left:55%; animation-duration:9s;">🌸</div>
+<div class="flor" style="left:70%; animation-duration:13s;">🌸</div>
+<div class="flor" style="left:85%; animation-duration:11s;">🌸</div>
+<button id="abrirCarta">💌 Abre tu cartita 💌</button>
+
+<div class="contenedor">
+
+
+    <!-- Foto izquierda -->
+
+    
+
+    <!-- Carta central -->
+
+    <div class="carta">
+
+        <h1>
+            🌸 Feliz Cumpleaños 🌸
+        </h1>
+
+
+        <div class="decoracion">
+
+            🎎 ✨ 🌸 🏮 🌸 ✨ 🎎
+
+        </div>
+
+
+        <div class="texto">
+
+            <p>
+
+            Rocío
+
+            </p>
+
+            <br>
+
+            <p>
+
+           Feliz cumpleaños a la niña mas hermosa del mundo💖💖,
+           espero que en este día tan especial te la pases de la
+           mejor manera posible,
+
+            hoy hace 17 años nació la persona que iba a hacer un 
+            monton de cambios hermosos  en la vida de muchas personas, 
+            gracias por aparecer en mi vida y darme montones
+            de recuerdos bonitos.
+            
+           
+
+            </p>
+
+            <br>
+
+            <p>
+
+             Siempre agradeceré a Dios por dejar que llegaras a mi
+             vida y ma mejoraras,Gracias por todas esas sonrisas 
+             que me regalaste,por estar para mi en los momentos 
+             que lo necesitaba.
+             
+            tu eres muy  pero muy especial para mi y siempre te 
+            llevare en mi corazón y en mi mente a donde sea que vaya, 
+            Siempre podrás contar con un amigo para que te apoye 
+            en todo lo que necesites, Feliz cumpleaños Rocío, que 
+            Dios te bendiga, Te quiero un montón enserio💗💗
+
+            </p>
+
+            <br>
+
+            <p>
+
+            Con mucho cariño:
+
+            <br><br>
+
+            ✨ Edgarin✨
+
+            </p>
+
+
+        </div>
+
+
+
+
+    </div>
+
+
+
+    <!-- Foto derecha -->
+
+ <div class="galeria">
+
+    <img
+    class="foto"
+    src="https://i.pinimg.com/736x/bb/ff/1d/bbff1de9b62faed90417193d10d70176.jpg">
+
+    <img
+    class="foto"
+    src="https://ih1.redbubble.net/image.5051242345.3586/flat,750x,075,f-pad,750x1000,f8f8f8.u2.jpg">
+
+    <img
+    class="foto"
+    src="https://i0.wp.com/celebriteen.com.mx/wp-content/uploads/2023/11/StrayKids-Rock-Star-2.jpg?resize=819%2C1024&ssl=1">
+
+    <img
+    class="foto"
+    src="https://k-pop-planet.com/cdn/shop/articles/skz_rock_star.jpg?v=1699951472">
+
+    <img
+    class="foto"
+    src="https://i.pinimg.com/564x/e2/00/da/e200dad36230fe7c9a988d62a7c0f18b.jpg">
+
+<img
+    class="foto"
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDFTpnKjmJx1zGkN-iGIPOXmZv-wsZk2-HQj7-DpsGjTa8thhGhpHGARw&s=10">
+    
+    <img
+    class="foto"
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9LBhNhmxcioSSST0kbcqlC1ujHgtf7w8Y4LRnipI2m8yEXjwDQjAt6bwa&s=10">
+
+    
+    <img
+    class="foto"
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2a8lmlU-kmPtk-G36_uEhqpPX6AxW43zTHB2O3wSFArhyKiE8i80iWew&s=10">
+
+    
+    <img
+    class="foto"
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxJ2EHF7yqm_OlOdMeg7KcCmnWnddyrHqmYtzsWGq3Dw&s=10">
+
+    
+    <img
+    class="foto"
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiBK4QXYD6T_dRHQ8b3TIYEzRU56I7qxWRdW7SSMOO-Q&s=10">
+
+    
+    <img
+    class="foto"
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4Uv_dp_sJ0VVhbz46YX_UjzdEzvYnYa4OBm4llbM_yIpPTVrQC5h35H4&s=10">
+
+    
+    <img
+    class="foto"
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGEj-Y9-k8VRdKLDBoxNHNZA1DRWZdfO31iZcJsIC0pXIX6AHqx2mJ334&s=10">
+
+    
+    <img
+    class="foto"
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzEvKv0fmEGK0cRbzv5AUUnFYRggi3SddSUy4smsRapHEtCg6L4Ci5fYJy&s=10">
+
+    
+    <img
+    class="foto"
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzEvKv0fmEGK0cRbzv5AUUnFYRggi3SddSUy4smsRapHEtCg6L4Ci5fYJy&s=10">
+
+    <img
+    class="foto" 
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQp8eCn_3JOI4aA1A8VUNiGnUYf6TTwjpLXMMfNL-YoHg&s=10">
+</div>
+
+
+</div>
+
+</head>
+
+<script>
+
+// Abrir carta y reproducir música
+
+
+
+
+
+// Crear más flores de cerezo automáticamente
+
+function crearFlores(){
+
+    let flor = document.createElement("div");
+
+    flor.classList.add("flor");
+
+    flor.innerHTML="🌸";
+
+    flor.style.left=Math.random()*100+"%";
+
+    flor.style.animationDuration=
+    (5 + Math.random()*8)+"s";
+
+    flor.style.fontSize=
+    (20 + Math.random()*30)+"px";
+
+    document.body.appendChild(flor);
+
+
+    setTimeout(()=>{
+
+        flor.remove();
+
+    },12000);
+
+}
+
+
+
+setInterval(crearFlores,800);
+
+
+
+
+// Efecto de movimiento suave en las fotos
+
+let fotos=document.querySelectorAll(".foto");
+
+fotos.forEach((foto)=>{
+
+    foto.addEventListener("mouseenter",()=>{
+
+        foto.style.transform="scale(1.1) rotate(3deg)";
+
+    });
+
+
+    foto.addEventListener("mouseleave",()=>{
+
+        foto.style.transform="scale(1)";
+
+    });
+
+
+});
+const boton = document.getElementById("abrirCarta");
+const carta = document.querySelector(".contenedor");
+const musica = document.getElementById("musica");
+
+boton.addEventListener("click", () => {
+
+    carta.style.display = "flex";
+
+    document.querySelector(".carta").style.animation =
+        "abrirCarta 1.5s forwards";
+
+    musica.play().catch(error=>{
+        console.log("No se pudo reproducir la música:", error);
+    });
+
+    boton.style.display="none";
+
+});
+
+</script>
+
+
+</body>
+
+</html>
+
